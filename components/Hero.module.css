@@ -1,0 +1,183 @@
+.wrapper {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-top: 80px;
+    background-color: transparent;
+  }
+  
+  .container {
+    max-width: 1200px;
+    width: 100%;
+    padding: 0 40px;
+    z-index: 2;
+    text-align: center;
+  }
+  
+  .badge {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3em; /* Mer luft i badgen för lyx-känsla */
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  
+  .mainTitle {
+    font-size: clamp(3rem, 8vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    color: #ffffff;
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .mask {
+    overflow: hidden; /* Detta klipper av texten */
+    height: 1.2em;   /* Justera så att hela bokstäverna får plats när de är uppe */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .mask span {
+    display: block;
+    will-change: transform; /* Optimerar för mjukare animation */
+  }
+  
+  .gradientText {
+    background: linear-gradient(
+      90deg, 
+      #0071e3, 
+      #a15ffb, 
+      #f64a8a, 
+      #0071e3
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 8s linear infinite;
+    display: inline-block;
+  }
+  
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+  
+  .subText {
+    font-size: 1.25rem;
+    color: #a1a1a6; /* Apples standardgrå för mörkt läge */
+    max-width: 650px;
+    margin: 0 auto 56px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+  
+  .actions {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    align-items: center;
+  }
+  
+ /* Ändrade namn för de nya knapp-klasserna */
+.primaryBtnWrapper, .secondaryBtnWrapper {
+    display: inline-block; /* Viktigt för att MagneticButton ska fungera korrekt */
+  }
+  
+  .primaryBtnInner { /* Tidigare .primaryBtn */
+    background: #ffffff;
+    color: #000;
+    border: none;
+    padding: 18px 42px;
+    border-radius: 980px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap; /* Förhindra radbrytning */
+  }
+  
+  .secondaryBtnInner { /* Tidigare .secondaryBtn */
+    background: transparent;
+    color: #ffffff;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+    white-space: nowrap; /* Förhindra radbrytning */
+  }
+  
+  .secondaryBtnInner:hover {
+    opacity: 1;
+  }
+  
+  /* Behåll resten av din CSS som tidigare */
+  
+  .scrollIndicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
+  }
+  
+ /* --- MEDIA QUERIES FÖR MOBIL --- */
+
+@media (max-width: 768px) {
+    .wrapper {
+      padding-top: 100px; /* Något mindre topp för mobilen */
+    }
+
+    .mask {
+        height: auto; 
+        overflow: visible; /* Säkerställer att animationen inte klipper på små skärmar */
+      }
+  
+    .actions {
+      flex-direction: column; /* Knappar på höjd istället för bredd */
+      gap: 16px;
+      width: 100%;
+    }
+  
+    /* Gör knapparna lite bredare/tydligare på mobil om du vill */
+    .primaryBtnWrapper, 
+    .primaryBtnInner {
+      width: 100%;
+      max-width: 280px; /* Förhindrar att de blir för breda på t.ex. iPad */
+    }
+  
+    .secondaryBtnInner {
+      padding: 12px;
+    }
+  
+    .scrollIndicator {
+      display: none; /* Ofta clutter på mobiler, döljs för renare look */
+    }
+  }
+  
+  /* Fix för korta skärmar eller landscape-läge */
+  @media (max-height: 600px) {
+    .wrapper {
+      height: auto;
+      padding-top: 100px;
+      padding-bottom: 40px;
+    }
+    
+    .mainTitle {
+      margin-bottom: 16px;
+    }
+  }

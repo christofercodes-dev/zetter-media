@@ -1,0 +1,90 @@
+.immersiveSection {
+    height: 150vh; /* Längre sektion för att parallax-effekten ska kännas */
+    background-color: transparent;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .visualContainer {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    z-index: 1;
+  }
+  
+  .bgVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+ 
+  
+  .content {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10vh 5vw;
+    pointer-events: none;
+  }
+  
+  .massiveText h2, .massiveTextRight h2 {
+    font-size: clamp(4rem, 15vw, 12rem);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+    margin: 0;
+    line-height: 0.8;
+  }
+  
+  .massiveTextRight {
+    align-self: flex-end;
+    text-align: right;
+  }
+  
+  .descriptionBox {
+    align-self: center;
+    text-align: center;
+    max-width: 400px;
+  }
+  
+  .descriptionBox p {
+    font-size: 1.2rem;
+    color: #fff;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+  }
+
+  /* ... behåll grunderna från tidigare svar ... */
+
+.massiveText h2, .massiveTextRight h2 {
+    font-size: clamp(3rem, 12vw, 10rem);
+    font-weight: 900;
+    margin: 0;
+    line-height: 0.8;
+    /* Nytt: Mix-blend gör att texten "lyser igenom" videon */
+    color: #fff;
+    /* mix-blend-mode: overlay; 
+    opacity: 0.8; */
+    text-transform: uppercase;
+  }
+  
+  .descriptionBox p {
+    font-size: 1.1rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.4em; /* Mycket luft för lyxig känsla */
+    font-weight: 300;
+  }
+  
+  .descriptionBox strong {
+    font-weight: 800;
+    color: #0071e3; /* Blå accent */
+  }

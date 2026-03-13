@@ -1,0 +1,242 @@
+.section {
+    padding: 50px 0;
+    background-color: #fbfbfd;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 240px;
+    gap: 20px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 113, 227, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+    background-color: transparent;
+}
+
+/* Storlekar */
+.large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.medium {
+    grid-column: span 2;
+    grid-row: span 1;
+}
+
+.small {
+    grid-column: span 1;
+    grid-row: span 1;
+    background-color: transparent;
+    border-color: rgba(0, 113, 227, 0.2);
+
+}
+
+.pill {
+    grid-column: span 4;
+    flex-direction: row;
+    align-items: center;
+    background: transparent ;
+    color: #fff;
+}
+
+/* Innehåll i kort */
+.label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #86868b;
+    text-transform: uppercase;
+}
+
+.labelWhite {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.stat {
+    font-size: 80px;
+    font-weight: 700;
+    color: #0071e3;
+    line-height: 1;
+    margin: 10px 0;
+}
+
+.title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #fff;
+    margin-top: 10px;
+}
+
+.desc {
+    font-size: 14px;
+    color: #86868b;
+    margin-top: 8px;
+}
+
+/* Video & Bild Kort */
+.videoCard,
+.imageCard {
+    padding: 0;
+    background: #000;
+}
+
+.videoBg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+}
+
+.imageCard {
+    background-size: cover;
+    background-position: center;
+}
+
+.overlay,
+.imageOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+}
+
+.content {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    z-index: 2;
+}
+
+/* Kontakt Pill */
+.pillText h3 {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.pillText p {
+    color: #86868b;
+}
+
+.arrowCircle {
+    width: 56px;
+    height: 56px;
+    background: #fff;
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.blueGlow:hover {
+    background: rgba(0, 113, 227, 0.02);
+}
+
+
+/* --- Responsivitet --- */
+
+/* Tablet & iPad (Mellanläge) */
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 250px;
+    }
+    
+    .pill {
+        grid-column: span 2;
+        flex-direction: column; /* Stapla text och pil vertikalt på tablet */
+        text-align: center;
+        gap: 20px;
+    }
+}
+
+/* Mobil (Smartphone) */
+@media (max-width: 600px) {
+    .section {
+        padding: 60px 0;
+    }
+
+    .container {
+        padding: 0 20px; /* Mindre marginal på mobil */
+    }
+
+    .grid {
+        grid-template-columns: 1fr; /* Alla kort tar full bredd */
+        grid-auto-rows: auto; /* Låt innehållet bestämma höjden på små kort */
+        gap: 16px;
+    }
+
+    /* Nollställ alla spans så att allt blir en kolumn */
+    .large, .medium, .small, .pill {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+        min-height: 200px; /* Säkerställ att de inte blir för platta */
+    }
+
+    /* Justera specifika kort för mobil */
+    .large {
+        min-height: 350px; /* Behåll det stora kortet lite maffigare */
+    }
+
+    .pill {
+        padding: 40px 24px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stat {
+        font-size: 60px; /* Något mindre siffra på mobil */
+    }
+
+    .title {
+        font-size: 24px;
+    }
+
+    .content {
+        bottom: 24px;
+        left: 24px;
+    }
+
+    /* Ta bort hover-translation på mobil (kan kännas laggigt vid touch) */
+    .card:hover {
+        transform: none;
+    }
+}
+
+/* Fix för väldigt små skärmar (t.ex. iPhone SE) */
+@media (max-width: 380px) {
+    .mainTitle {
+        font-size: 2rem;
+    }
+    
+    .card {
+        padding: 24px;
+    }
+}

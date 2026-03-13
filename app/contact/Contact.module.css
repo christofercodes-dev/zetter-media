@@ -1,0 +1,145 @@
+.contactSection {
+    padding: 160px 0;
+    position: relative;
+    z-index: 5;
+  }
+  
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 100px;
+    align-items: center;
+  }
+  
+  .badge {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--accent-color);
+    font-weight: 700;
+  }
+  
+  .title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin: 20px 0;
+    color: #fff;
+    line-height: 1.1;
+  }
+  
+  .gradientText {
+    background: linear-gradient(90deg, #0071e3, #a15ffb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .desc {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.2rem;
+    max-width: 450px;
+    margin-bottom: 40px;
+  }
+  
+  .contactDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .detailItem span {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #a15ffb;
+    font-weight: 700;
+  }
+  
+  .detailItem p {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-top: 5px;
+  }
+  
+  /* FORM CARD */
+  .formCard {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 50px;
+    border-radius: 32px;
+    position: relative;
+  }
+  
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .inputGroup label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.4);
+  }
+  
+  .inputGroup input, .inputGroup textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 12px;
+    color: #fff;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+  
+  .inputGroup input:focus, .inputGroup textarea:focus {
+    border-color: #0071e3;
+    background: rgba(0, 113, 227, 0.05);
+    box-shadow: 0 0 20px rgba(0, 113, 227, 0.1);
+  }
+  
+  .submitBtn {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.2s ease, background 0.3s ease;
+  }
+  
+  .submitBtn:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+  }
+  
+  .cardGlow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(0, 113, 227, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  
+  @media (max-width: 968px) {
+    .grid { grid-template-columns: 1fr; gap: 60px; }
+    .formCard { padding: 30px; }
+  }

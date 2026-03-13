@@ -1,0 +1,134 @@
+/* LoadingScreen.module.css */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #080808;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    color: #fff;
+    -webkit-user-select: none;  /* Safari */
+  -ms-user-select: none;      /* IE/Edge */
+  user-select: none;          /* Standard */
+  
+  /* Hindrar systemmenyn (kopiera/klistra in) på mobil */
+  -webkit-touch-callout: none;
+  
+  /* Tar bort den blå "blixten" när man klickar på mobilen */
+  -webkit-tap-highlight-color: transparent;
+  
+  /* Förbättrar touch-responsen */
+  touch-action: none;
+  }
+  
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  .holdWrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-user-select: none;  /* Safari */
+  -ms-user-select: none;      /* IE/Edge */
+  user-select: none;          /* Standard */
+  
+  /* Hindrar systemmenyn (kopiera/klistra in) på mobil */
+  -webkit-touch-callout: none;
+  
+  /* Tar bort den blå "blixten" när man klickar på mobilen */
+  -webkit-tap-highlight-color: transparent;
+  
+  /* Förbättrar touch-responsen */
+  touch-action: none;
+  }
+  
+  .svgRing {
+    position: absolute;
+    transform: rotate(-90deg);
+  }
+  
+  .ringBG {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 4;
+  }
+  
+  .ringProgress {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.1s ease;
+  }
+  
+  .innerCircle {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-geist-mono);
+    font-size: 0.8rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  
+  .innerCircle.active {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(0.9);
+  }
+  
+  .hintText {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    opacity: 0.4;
+    text-transform: uppercase;
+  }
+
+  /* LoadingScreen.module.css */
+
+/* LoadingScreen.module.css */
+.ringProgress {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    /* Ta bort transition: stroke-dashoffset härifrån om du använder motion.circle */
+    transition: stroke 0.3s ease; 
+  }
+  
+  /* En extra effekt: gör cirkeln röd eller guld när den närmar sig 100% */
+  .ringProgress.nearComplete {
+    stroke: #00ffcc; /* Eller din accentfärg */
+    filter: drop-shadow(0 0 12px #00ffcc);
+  }
+  
+  .innerCircle {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-geist-mono);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    z-index: 2;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .innerCircle.active {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(0.95);
+    letter-spacing: 2px;
+  }

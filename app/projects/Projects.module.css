@@ -1,0 +1,123 @@
+.projectSection {
+    padding: 160px 0;
+    position: relative;
+    z-index: 5;
+  }
+  
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  
+  .header {
+    margin-bottom: 80px;
+  }
+  
+  /* Samma typografi som Services */
+  .badge {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--accent-color);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  
+  .title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-top: 10px;
+    color: #fff;
+  }
+  
+  .gradientText {
+    background: linear-gradient(90deg, #0071e3, #a15ffb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* STACK LAYOUT - Stora kort på rad */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 80px; /* Mellanrum mellan de stora korten */
+  }
+  
+  .bigCard {
+    width: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+  }
+  
+  .imageWrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 8; /* Cinematiskt bredbildsformat */
+    overflow: hidden;
+  }
+  
+  .image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+  }
+  
+  .overlay {
+    position: absolute;
+    inset: 0;
+    /* Gradient som gör texten läsbar i botten */
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+    opacity: 0.7;
+    transition: opacity 0.4s ease;
+  }
+  
+  .bigCard:hover .overlay {
+    opacity: 0.9;
+  }
+  
+  .cardContent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 60px;
+    z-index: 10;
+  }
+  
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  
+  .category {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #0071e3; /* Din Zetter Blue */
+  }
+  
+  .year {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.4);
+  }
+  
+  .projectTitle {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    margin: 0;
+  }
+  
+  @media (max-width: 768px) {
+    .imageWrapper { aspect-ratio: 1 / 1; } /* Kvadratiskt på mobil */
+    .cardContent { padding: 30px; }
+    .stack { gap: 40px; }
+  }

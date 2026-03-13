@@ -1,0 +1,100 @@
+.servicesSection {
+    padding: 160px 0;
+    position: relative;
+    z-index: 5;
+  }
+  
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  
+  .header {
+    margin-bottom: 80px;
+  }
+  
+  .badge {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--accent-color);
+    font-weight: 700;
+  }
+  
+  .title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-top: 10px;
+    color: #fff;
+  }
+  
+  .gradientText {
+    background: linear-gradient(90deg, #0071e3, #a15ffb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+  }
+  
+  .card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 60px 40px;
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.4s ease;
+  }
+  
+  .card:hover {
+    border-color: rgba(0, 113, 227, 0.4);
+  }
+  
+  .cardNumber {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.2);
+    display: block;
+    margin-bottom: 40px;
+  }
+  
+  .cardTitle {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  
+  .cardDesc {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 1.05rem;
+  }
+  
+  /* En ljuseffekt som följer med vid hovring */
+  .cardGlow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(0, 113, 227, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  
+  .card:hover .cardGlow {
+    opacity: 1;
+  }
+  
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }

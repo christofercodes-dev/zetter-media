@@ -1,0 +1,189 @@
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    background: transparent;
+  }
+  
+  .scrolled {
+    height: 70px;
+    background: rgba(5, 5, 5, 0.7); /* Halvgenomskinlig svart */
+    backdrop-filter: blur(15px) saturate(180%); /* Frostat glas */
+  }
+
+  
+  .container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  
+  .logo span {
+    font-weight: 300;
+    opacity: 0.6;
+  }
+  
+  .links {
+    display: flex;
+    gap: 40px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .navLink {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.7;
+    position: relative;
+    transition: opacity 0.3s ease;
+    padding: 5px 0;
+  }
+  
+  .navLink:hover {
+    opacity: 1;
+  }
+  
+  /* Den lilla linjen som animeras fram vid hover */
+  .underline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #0071e3, #a15ffb);
+    transition: width 0.3s ease;
+  }
+  
+  .navLink:hover .underline {
+    width: 100%;
+  }
+  
+  .contactBtn {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+  
+  .contactBtn:hover {
+    transform: translateY(-2px);
+    background: #f0f0f0;
+  }
+
+  /* Hamburgarknappen */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 100;
+    padding: 0;
+  }
+  
+  .hamburger span {
+    width: 100%;
+    height: 2px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+  }
+  
+  /* Hamburgare Animation när öppen */
+  .hamburgerActive span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+  
+  .hamburgerActive span:nth-child(2) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+  
+  /* Mobilmenyn */
+  .mobileMenu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(5, 5, 5, 0.98); /* Mörk och lyxig */
+    backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 90;
+  }
+  
+  .mobileLinks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+  
+  .mobileNavLink {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+  }
+  
+  .mobileContactBtn {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 18px 48px;
+    border-radius: 980px;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  
+  /* Responsivitet */
+  @media (max-width: 768px) {
+    .links, .desktopBtn {
+      display: none;
+    }
+  
+    .hamburger {
+      display: flex;
+    }
+  
+    .navActions {
+      display: flex;
+      align-items: center;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .links {
+      display: none; /* Här kan vi senare lägga en mobilmeny */
+    }
+  }

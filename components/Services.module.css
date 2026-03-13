@@ -1,0 +1,97 @@
+.section {
+    padding: 120px 24px;
+    background-color: #ffffff; /* Kontrast mot den gråa bilsektionen */
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  
+  .serviceCard {
+    padding: 50px 40px;
+    background: #f9f9fb;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    border: 1px solid #f0f0f0;
+  }
+  
+  .serviceCard:hover {
+    transform: translateY(-5px);
+    background: #ffffff;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    border-color: #0078d6;
+  }
+  
+  .iconWrapper {
+    width: 50px;
+    height: 50px;
+    background-color: #0078d6;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border-radius: 4px;
+    margin-bottom: 30px;
+  }
+  
+  .cardTitle {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 15px;
+  }
+  
+  .cardText {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #666;
+  }
+  
+  /* En blå linje som animeras fram vid hover */
+  .hoverLine {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background-color: #0078d6;
+    transition: width 0.4s ease;
+  }
+  
+  .serviceCard:hover .hoverLine {
+    width: 100%;
+  }
+  
+  .footerInfo {
+    margin-top: 80px;
+    text-align: center;
+    font-size: 1rem;
+    color: #888;
+  }
+  
+  .blueLink {
+    color: #0078d6;
+    font-weight: 700;
+  }
+  
+  /* RESPONSIV */
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    
+    .section {
+      padding: 80px 24px;
+    }
+  }

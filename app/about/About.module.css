@@ -1,0 +1,146 @@
+.aboutSection {
+    padding: clamp(80px, 15vh, 160px) 0; /* Dynamisk padding som minskar på mobilen */
+    position: relative;
+    z-index: 5;
+  }
+  
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px; /* Något mindre på mobilen för att spara plats */
+  }
+  
+  @media (min-width: 768px) {
+    .container {
+      padding: 0 40px;
+    }
+  }
+  
+  .badge {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--accent-color);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  
+  .mainTitle {
+    /* clamp(min, preferens, max) gör rubriken perfekt på alla skärmar */
+    font-size: clamp(2.2rem, 8vw, 5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+    margin-top: 20px;
+    margin-bottom: clamp(40px, 8vw, 80px);
+  }
+  
+  .gradientText {
+    background: linear-gradient(90deg, #0071e3, #a15ffb);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .contentGrid {
+    display: grid;
+    grid-template-columns: 1fr; /* Startar som en kolumn för mobilen */
+    gap: 40px;
+    align-items: center;
+    margin-bottom: clamp(60px, 10vw, 120px);
+  }
+  
+  /* Tablet och uppåt blir två kolumner */
+  @media (min-width: 1024px) {
+    .contentGrid {
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+    }
+  }
+  
+  .description p {
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 30px;
+    font-weight: 300;
+  }
+  
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr; /* En kolumn på små mobiler */
+    gap: 30px;
+  }
+  
+  @media (min-width: 480px) {
+    .stats {
+      grid-template-columns: 1fr 1fr; /* Två kolumner på större mobiler/tablets */
+      gap: 40px;
+    }
+  }
+  
+  .statItem {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .statNumber {
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    font-weight: 800;
+    color: #fff;
+  }
+  
+  .statLabel {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #0071e3;
+    font-weight: 600;
+  }
+  
+  .studioImageWrapper {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+  }
+  
+  .studioImage {
+    width: 100%;
+    height: clamp(300px, 50vh, 500px); /* Justerar höjden automatiskt */
+    background-image: url(/images/img2.jpg);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  
+  .imageOverlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent, rgba(0,0,0,0.4));
+  }
+  
+  .studioTag {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    border-radius: 100px;
+  }
+  
+  /* Sista touch för riktigt stora skärmar */
+  @media (min-width: 1400px) {
+    .studioTag {
+      bottom: 30px;
+      right: 30px;
+      font-size: 0.7rem;
+    }
+  }
